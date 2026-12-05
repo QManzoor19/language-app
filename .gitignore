@@ -1,0 +1,7 @@
+# Only the app itself is published; everything else in this folder stays local.
+/*
+!/.gitignore
+!/index.html
+!/language-app-project.html
+!/README.md
+!/Open Korean App.command
