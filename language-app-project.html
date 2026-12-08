@@ -7,7 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Language App" />
-<title>Language App Project — Idea Lab</title>
+<title>Language App — Korean &amp; Urdu</title>
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Baloo+2:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
@@ -1154,7 +1157,7 @@
 <body>
 <header>
   <h1><span class="logo">💡</span> <span class="grad">Language App Project</span></h1>
-  <p class="subtitle">Your personal lab — capture, organize, and test every idea. Everything saves automatically in this browser.</p>
+  <p class="subtitle">Korean &amp; Urdu study: practice, word lists, grammar and real videos. Progress saves automatically in this browser.</p>
   <div class="tx-modes lang-switch" role="tablist" aria-label="App language">
     <button class="tx-mode" data-applang-btn="ko" type="button">🇰🇷 한국어 Korean</button>
     <button class="tx-mode" data-applang-btn="ur" type="button">🇵🇰 اردو Urdu</button>
@@ -1164,11 +1167,8 @@
 <main>
   <div class="toolbar">
     <div class="tabs">
-      <button class="tab active" data-view="ideas">💡 Ideas</button>
-      <button class="tab" data-view="board">📊 Board</button>
-      <button class="tab" data-view="test">🧪 Test Pad</button>
       <button class="tab" data-view="lesson">📖 Lesson</button>
-      <button class="tab" data-view="prac">✍️ Practice</button>
+      <button class="tab active" data-view="prac">✍️ Practice</button>
       <button class="tab" data-only="ko" data-view="play">🧠 Review &amp; Play</button>
       <button class="tab" data-only="ko" data-view="korean">🇰🇷 Korean 2000</button>
       <button class="tab" data-only="ko" data-view="breakdown">🗺️ Breakdown</button>
@@ -1190,93 +1190,11 @@
       <button class="tab" data-only="ur" data-view="urres">📚 Resources</button>
     </div>
     <div class="spacer"></div>
-    <input class="search" id="search" type="text" placeholder="Search ideas…" />
-    <select id="filterStatus">
-      <option value="">All statuses</option>
-      <option value="idea">Idea</option>
-      <option value="testing">Testing</option>
-      <option value="working">Working</option>
-      <option value="shipped">Shipped</option>
-      <option value="parked">Parked</option>
-    </select>
     <button class="btn ghost sm" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
-    <button class="btn ghost sm" id="exportBtn">⬇ Export</button>
-    <button class="btn ghost sm" id="importBtn">⬆ Import</button>
-    <input type="file" id="importFile" accept="application/json" style="display:none" />
     <button class="btn ghost sm" id="progSave" title="Download all your study progress (learned words, reviews, games, phrases…) as a file">💾 Save progress</button>
     <button class="btn ghost sm" id="progLoad" title="Restore study progress from a saved file">📂 Restore</button>
     <input type="file" id="progFile" accept="application/json" style="display:none" />
   </div>
-
-  <!-- IDEAS VIEW -->
-  <section id="view-ideas">
-    <div class="ideas-head">
-      <h2 id="ideasHeading">All ideas</h2>
-      <button class="btn" id="newIdeaBtn">+ New idea</button>
-    </div>
-    <div class="grid" id="ideaGrid"></div>
-
-    <div class="card" id="addCard" style="display:none; margin-top:20px">
-      <div class="add-grid">
-        <label class="field full">Title
-          <input id="i-title" type="text" placeholder="e.g. Flashcards with spaced repetition" />
-        </label>
-        <label class="field full">Description / notes
-          <textarea id="i-desc" placeholder="What's the idea? How would it work? Why is it useful?"></textarea>
-        </label>
-        <label class="field">Category
-          <input id="i-cat" type="text" list="cats" placeholder="e.g. Vocabulary, Grammar, Speaking" />
-          <datalist id="cats"></datalist>
-        </label>
-        <label class="field">Status
-          <select id="i-status">
-            <option value="idea">Idea</option>
-            <option value="testing">Testing</option>
-            <option value="working">Working</option>
-            <option value="shipped">Shipped</option>
-            <option value="parked">Parked</option>
-          </select>
-        </label>
-        <label class="field">Priority
-          <select id="i-pri">
-            <option value="1">★ Low</option>
-            <option value="2" selected>★★ Medium</option>
-            <option value="3">★★★ High</option>
-          </select>
-        </label>
-        <label class="field">Tags (comma separated)
-          <input id="i-tags" type="text" placeholder="mvp, mobile, ai" />
-        </label>
-        <div class="full" style="display:flex; gap:10px; justify-content:flex-end;">
-          <button class="btn ghost" id="cancelAdd">Cancel</button>
-          <button class="btn ghost" id="clearForm">Clear</button>
-          <button class="btn" id="addBtn">+ Add idea</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BOARD VIEW -->
-  <section id="view-board" style="display:none">
-    <div class="stats" id="stats"></div>
-    <div class="grid" id="boardGrid" style="margin-top:24px"></div>
-  </section>
-
-  <!-- TEST PAD VIEW -->
-  <section id="view-test" style="display:none">
-    <div class="card">
-      <p style="margin:0 0 4px; font-weight:600">Live HTML / CSS / JS sandbox</p>
-      <p class="hint">Prototype a feature for your app. Type code on the left, see it render live on the right. Saved automatically.</p>
-      <div class="testpad">
-        <textarea id="testCode" spellcheck="false"></textarea>
-        <iframe class="preview-frame" id="preview" title="preview"></iframe>
-      </div>
-      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px">
-        <button class="btn ghost sm" id="resetTest">Reset sample</button>
-        <button class="btn sm" id="runTest">▶ Run</button>
-      </div>
-    </div>
-  </section>
 
   <!-- LESSON VIEW -->
   <section id="view-lesson" style="display:none">
@@ -2427,28 +2345,8 @@ var READING_ARTICLES = [
   document.addEventListener("keydown", function (e) {
     if (e.target.id === "hbInput" && e.key === "Enter") hbOpen(e.target.value);
   });
-  var KEY = "langAppIdeas.v1";
-  var TEST_KEY = "langAppTestPad.v1";
-
-  var state = { ideas: load() };
-
-  function load() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || seed(); }
-    catch (e) { return seed(); }
-  }
-  function save() { localStorage.setItem(KEY, JSON.stringify(state.ideas)); }
-  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
-
-  function seed() {
-    return [
-      { id: uid(), title: "Spaced-repetition flashcards", desc: "Vocabulary cards that resurface based on how well you remembered them (SM-2 algorithm).", cat: "Vocabulary", status: "idea", pri: 3, tags: ["mvp", "core"], created: Date.now() },
-      { id: uid(), title: "Daily speaking prompt", desc: "Each day give one short prompt and record the user speaking; play it back.", cat: "Speaking", status: "testing", pri: 2, tags: ["audio"], created: Date.now() }
-    ];
-  }
-
   // ---- Elements
   var $ = function (id) { return document.getElementById(id); };
-  var ideaGrid = $("ideaGrid"), boardGrid = $("boardGrid");
 
   // ---- Tabs
   document.querySelectorAll(".tab").forEach(function (t) {
@@ -2457,9 +2355,6 @@ var READING_ARTICLES = [
       t.classList.add("active");
       try { t.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (e) {}
       var v = t.dataset.view;
-      $("view-ideas").style.display = v === "ideas" ? "" : "none";
-      $("view-board").style.display = v === "board" ? "" : "none";
-      $("view-test").style.display = v === "test" ? "" : "none";
       $("view-lesson").style.display = v === "lesson" ? "flex" : "none";
       $("view-korean").style.display = v === "korean" ? "flex" : "none";
       $("view-play").style.display = v === "play" ? "flex" : "none";
@@ -2473,8 +2368,6 @@ var READING_ARTICLES = [
       $("view-translate").style.display = v === "translate" ? "flex" : "none";
       $("view-endings").style.display = v === "endings" ? "flex" : "none";
       $("view-resources").style.display = v === "resources" ? "flex" : "none";
-      if (v === "board") renderBoard();
-      if (v === "test") loadTestPad();
       if (v === "lesson") renderQuiz();
       if (v === "korean") renderKorean();
       if (v === "play") renderPlay();
@@ -2491,180 +2384,7 @@ var READING_ARTICLES = [
     });
   });
 
-  // ---- Show / hide add form
-  function showForm(show) {
-    $("addCard").style.display = show ? "" : "none";
-    $("newIdeaBtn").textContent = show ? "✕ Close" : "+ New idea";
-    if (show) $("i-title").focus();
-  }
-  $("newIdeaBtn").addEventListener("click", function () {
-    showForm($("addCard").style.display === "none");
-  });
-  $("cancelAdd").addEventListener("click", function () { showForm(false); });
-
-  // ---- Add idea
-  $("addBtn").addEventListener("click", function () {
-    var title = $("i-title").value.trim();
-    if (!title) { $("i-title").focus(); return; }
-    var idea = {
-      id: uid(),
-      title: title,
-      desc: $("i-desc").value.trim(),
-      cat: $("i-cat").value.trim(),
-      status: $("i-status").value,
-      pri: parseInt($("i-pri").value, 10),
-      tags: $("i-tags").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean),
-      created: Date.now()
-    };
-    state.ideas.unshift(idea);
-    save();
-    clearForm();
-    showForm(false);
-    render();
-  });
-  $("clearForm").addEventListener("click", clearForm);
-  function clearForm() {
-    ["i-title", "i-desc", "i-cat", "i-tags"].forEach(function (id) { $(id).value = ""; });
-    $("i-status").value = "idea"; $("i-pri").value = "2";
-    $("i-title").focus();
-  }
-
-  // ---- Filters
-  $("search").addEventListener("input", render);
-  $("filterStatus").addEventListener("change", render);
-
-  function visibleIdeas() {
-    var q = $("search").value.toLowerCase();
-    var st = $("filterStatus").value;
-    return state.ideas.filter(function (i) {
-      var hay = (i.title + " " + i.desc + " " + i.cat + " " + (i.tags || []).join(" ")).toLowerCase();
-      return (!q || hay.indexOf(q) !== -1) && (!st || i.status === st);
-    });
-  }
-
   function esc(s) { return (s || "").replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
-  function stars(n) { return "★".repeat(n) + "☆".repeat(3 - n); }
-
-  function ideaCard(i) {
-    var tagHtml = (i.tags || []).map(function (t) { return '<span class="badge cat">#' + esc(t) + "</span>"; }).join("");
-    return '' +
-      '<div class="idea" data-id="' + i.id + '">' +
-        '<div class="corner">' +
-          '<button class="icon-btn" data-act="cycle" title="Advance status">⟳</button>' +
-          '<button class="icon-btn" data-act="edit" title="Edit">✎</button>' +
-          '<button class="icon-btn" data-act="del" title="Delete">🗑</button>' +
-        '</div>' +
-        '<div class="badges">' +
-          (i.cat ? '<span class="badge cat">' + esc(i.cat) + "</span>" : "") +
-          '<span class="badge status ' + statusClass(i.status) + '">' + esc(i.status) + "</span>" +
-        '</div>' +
-        "<h3>" + esc(i.title) + "</h3>" +
-        (i.desc ? '<div class="desc">' + esc(i.desc) + "</div>" : "") +
-        (tagHtml ? '<div class="badges">' + tagHtml + "</div>" : "") +
-        '<div class="row"><span class="pri star">' + stars(i.pri) + "</span></div>" +
-      "</div>";
-  }
-  function statusClass(s) {
-    return { idea: "idea-s", testing: "testing", working: "working", shipped: "shipped", parked: "parked" }[s] || "idea-s";
-  }
-
-  function render() {
-    var list = visibleIdeas();
-    refreshCats();
-    var total = state.ideas.length;
-    var filtered = ($("search").value || $("filterStatus").value);
-    $("ideasHeading").innerHTML = filtered
-      ? 'Showing <span class="count">' + list.length + " of " + total + "</span>"
-      : 'All ideas <span class="count">(' + total + ")</span>";
-    if (!list.length) {
-      ideaGrid.innerHTML = total
-        ? '<div class="empty" style="grid-column:1/-1"><div class="big">🔍</div>No ideas match your search.</div>'
-        : '<div class="empty" style="grid-column:1/-1"><div class="big">💭</div>No ideas yet — tap “+ New idea” to add your first one!</div>';
-      return;
-    }
-    ideaGrid.innerHTML = list.map(ideaCard).join("");
-  }
-
-  function refreshCats() {
-    var cats = {};
-    state.ideas.forEach(function (i) { if (i.cat) cats[i.cat] = 1; });
-    $("cats").innerHTML = Object.keys(cats).map(function (c) { return '<option value="' + esc(c) + '">'; }).join("");
-  }
-
-  // ---- Card actions (delegated)
-  ideaGrid.addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-act]"); if (!btn) return;
-    var card = e.target.closest(".idea"); var id = card.dataset.id;
-    var idea = state.ideas.find(function (x) { return x.id === id; });
-    if (!idea) return;
-    var act = btn.dataset.act;
-    if (act === "del") {
-      if (confirm("Delete \"" + idea.title + "\"?")) { state.ideas = state.ideas.filter(function (x) { return x.id !== id; }); save(); render(); }
-    } else if (act === "cycle") {
-      var order = ["idea", "testing", "working", "shipped", "parked"];
-      idea.status = order[(order.indexOf(idea.status) + 1) % order.length];
-      save(); render();
-    } else if (act === "edit") {
-      editIdea(idea);
-    }
-  });
-
-  function editIdea(idea) {
-    var t = prompt("Title:", idea.title); if (t === null) return;
-    var d = prompt("Description:", idea.desc); if (d === null) return;
-    var c = prompt("Category:", idea.cat); if (c === null) return;
-    idea.title = t.trim() || idea.title; idea.desc = d.trim(); idea.cat = c.trim();
-    save(); render();
-  }
-
-  // ---- Board view
-  function renderBoard() {
-    var counts = { idea: 0, testing: 0, working: 0, shipped: 0, parked: 0 };
-    state.ideas.forEach(function (i) { counts[i.status] = (counts[i.status] || 0) + 1; });
-    var labels = { idea: "Ideas", testing: "Testing", working: "Working", shipped: "Shipped", parked: "Parked" };
-    $("stats").innerHTML =
-      '<div class="stat"><div class="n">' + state.ideas.length + '</div><div class="l">Total</div></div>' +
-      Object.keys(labels).map(function (k) {
-        return '<div class="stat"><div class="n">' + (counts[k] || 0) + '</div><div class="l">' + labels[k] + "</div></div>";
-      }).join("");
-
-    var byCat = {};
-    state.ideas.forEach(function (i) { var c = i.cat || "Uncategorized"; (byCat[c] = byCat[c] || []).push(i); });
-    boardGrid.innerHTML = Object.keys(byCat).sort().map(function (c) {
-      var items = byCat[c].slice().sort(function (a, b) { return b.pri - a.pri; });
-      return '<div class="card"><h3 style="margin:0 0 12px">' + esc(c) + " <span class='pri'>(" + items.length + ")</span></h3>" +
-        items.map(function (i) {
-          return '<div style="padding:8px 0; border-top:1px solid var(--border); display:flex; justify-content:space-between; gap:8px">' +
-            '<span>' + esc(i.title) + '</span>' +
-            '<span class="badge status ' + statusClass(i.status) + '">' + esc(i.status) + "</span></div>";
-        }).join("") + "</div>";
-    }).join("") || '<div class="empty" style="grid-column:1/-1">No ideas to chart yet.</div>';
-  }
-
-  // ---- Export / Import
-  $("exportBtn").addEventListener("click", function () {
-    var blob = new Blob([JSON.stringify(state.ideas, null, 2)], { type: "application/json" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "language-app-ideas.json";
-    a.click();
-  });
-  $("importBtn").addEventListener("click", function () { $("importFile").click(); });
-  $("importFile").addEventListener("change", function (e) {
-    var file = e.target.files[0]; if (!file) return;
-    var r = new FileReader();
-    r.onload = function () {
-      try {
-        var data = JSON.parse(r.result);
-        if (!Array.isArray(data)) throw 0;
-        if (confirm("Import " + data.length + " ideas? This adds to your current list.")) {
-          state.ideas = data.concat(state.ideas); save(); render();
-        }
-      } catch (err) { alert("Couldn't read that file."); }
-    };
-    r.readAsText(file);
-    e.target.value = "";
-  });
 
   // ---- Full study-progress backup (every langApp* key). Needed when moving between file:// and localhost, which have separate storage.
   $("progSave").addEventListener("click", function () {
@@ -2688,32 +2408,6 @@ var READING_ARTICLES = [
       } catch (err) { alert("That isn't a progress file from this app."); }
     };
     r.readAsText(file); e.target.value = "";
-  });
-
-  // ---- Test pad
-  var SAMPLE = [
-    "<!-- Prototype a feature here -->",
-    "<h2 style='font-family:sans-serif'>Hello, world! / Hola, mundo!</h2>",
-    "<button onclick=\"document.getElementById('out').textContent='¡Bien hecho!'\">Translate</button>",
-    "<p id='out' style='font-family:sans-serif;color:#444'></p>"
-  ].join("\n");
-
-  function loadTestPad() {
-    var saved = localStorage.getItem(TEST_KEY);
-    $("testCode").value = saved !== null ? saved : SAMPLE;
-    runTest();
-  }
-  function runTest() {
-    var code = $("testCode").value;
-    localStorage.setItem(TEST_KEY, code);
-    $("preview").srcdoc = code;
-  }
-  $("runTest").addEventListener("click", runTest);
-  $("testCode").addEventListener("input", function () {
-    localStorage.setItem(TEST_KEY, $("testCode").value);
-  });
-  $("resetTest").addEventListener("click", function () {
-    $("testCode").value = SAMPLE; runTest();
   });
 
   // ---- Lesson practice quiz
@@ -10215,7 +9909,6 @@ var READING_ARTICLES = [
   });
 
   // ---- Init
-  render();
   // =====================================================================
   // 🇵🇰 URDU MODE — app-wide language switch + Urdu tabs
   // Data: UR_WORDS {ur,ro,en,p,g,topic,lvl,ex,exRo,exEn}, UR_GRAM [section,sub,form,meaning,ex,exRo,exEn,level],
@@ -11304,6 +10997,9 @@ var READING_ARTICLES = [
     if (!q.res && q.opts && !inInput && /^[1-4]$/.test(e.key)) { var n = +e.key - 1; if (q.opts[n]) prAnswer(q.opts[n].ok, n); }
   });
 })();
+</script>
+<script>
+(function () { var t = document.querySelector('.tab[data-view="prac"]'); if (t) { t.click(); window.scrollTo(0, 0); } })();
 </script>
 </body>
 </html>
