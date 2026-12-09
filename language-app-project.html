@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Baloo+2:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nunito:wght@400;500;600;700;800;900&family=Baloo+2:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #fff7ef;
@@ -1143,6 +1143,282 @@
   .ur-resi { display: flex; flex-direction: column; gap: 3px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; text-decoration: none; color: var(--text); }
   .ur-resi:hover { border-color: var(--accent); }
   .ur-resi span { font-size: 13px; color: var(--muted); font-weight: 600; }
+  /* ================= 2026-12 redesign: Playground home + pages + bottom bar ================= */
+  :root:not([data-theme="dark"]) { --bg: #fbf5ec; }
+  body > header, .toolbar { display: none !important; }
+  main { padding-bottom: 120px; }
+  .card { box-shadow: 0 4px 0 var(--border); }
+  .lesson-title { font-family: "Gowun Batang", "Baloo 2", serif; font-weight: 700; }
+  /* home */
+  #home { max-width: 820px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 22px) 0 10px; }
+  .hub-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .hub-top h1 { font: 800 30px/1.05 "Baloo 2", sans-serif; margin: 0; display: flex; align-items: center; gap: 10px; }
+  .hub-top h1 img { width: 40px; height: 40px; border-radius: 12px; box-shadow: 0 4px 10px rgba(255,122,89,.3); }
+  .hub-fl { display: flex; gap: 8px; }
+  .hub-fl button { width: 46px; height: 46px; border-radius: 14px; border: 0; background: var(--panel); box-shadow: 0 3px 0 var(--border); font-size: 22px; cursor: pointer; }
+  .hub-fl button.on { box-shadow: 0 0 0 2px var(--accent), 0 3px 0 var(--accent-d); }
+  .hub-hero { width: 100%; border: 0; text-align: left; cursor: pointer; font: inherit; background: linear-gradient(135deg, #ff7a59, #ff9b6b); color: #fff; border-radius: 24px; padding: 18px; box-shadow: 0 6px 0 var(--accent-d); display: flex; gap: 16px; align-items: center; }
+  .hub-hero:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--accent-d); }
+  .hub-ring { width: 78px; height: 78px; border-radius: 50%; flex: none; display: grid; place-items: center; background: conic-gradient(#fff 0 var(--pct), rgba(255,255,255,.3) 0); }
+  .hub-ring span { width: 60px; height: 60px; border-radius: 50%; background: #ff8462; display: grid; place-items: center; font: 800 17px "Baloo 2", sans-serif; }
+  .hub-hero small { font-weight: 800; opacity: .9; font-size: 13px; }
+  .hub-hero h2 { margin: 1px 0 4px; font: 800 22px/1.1 "Baloo 2", sans-serif; }
+  .hub-hero p { margin: 0 0 10px; font-size: 13.5px; opacity: .92; font-weight: 700; }
+  .hub-go { display: inline-block; background: #fff; color: var(--accent-d); border-radius: 12px; padding: 7px 14px; font-weight: 900; font-size: 14px; box-shadow: 0 3px 0 rgba(0,0,0,.12); }
+  .hub-h { font: 800 18px "Baloo 2", sans-serif; margin: 22px 2px 10px; }
+  .hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (min-width: 700px) { .hub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .hub-t { --c: #1fb98c; --d: #149a73; border: 0; text-align: left; cursor: pointer; font: 800 16px/1.2 Nunito, sans-serif; color: #fff; background: var(--c); box-shadow: 0 5px 0 var(--d); border-radius: 20px; padding: 14px; min-height: 108px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .hub-t:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--d); }
+  .hub-t .e { font-size: 28px; line-height: 1; }
+  .hub-t small { display: block; font-weight: 700; opacity: .9; font-size: 12.5px; margin-top: 3px; }
+  .hub-t.c1 { --c: #1fb98c; --d: #149a73; } .hub-t.c2 { --c: #7c6cff; --d: #5f50e0; } .hub-t.c3 { --c: #ffc23d; --d: #e0a21c; color: #5b3d00; }
+  .hub-t.c4 { --c: #4aa8ff; --d: #2a86da; } .hub-t.c5 { --c: #ff7a59; --d: #e9603f; } .hub-t.c6 { --c: #ff6fa3; --d: #e04f86; }
+  .hub-t.c7 { --c: #4cc26b; --d: #349a50; } .hub-t.c8 { --c: #7d8aa5; --d: #5f6b84; }
+  body[data-applang="ur"] [data-hub-only="ko"], body[data-applang="ko"] [data-hub-only="ur"] { display: none !important; }
+  .hub-set { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  /* page header (every section is its own page) */
+  #pageBar { display: none; position: sticky; top: 0; z-index: 60; align-items: center; gap: 12px; padding: calc(env(safe-area-inset-top) + 10px) 2px 10px; margin-bottom: 16px; background: var(--bg); border-bottom: 1px solid var(--border); }
+  body.in-page #pageBar { display: flex; }
+  .pb-back { width: 42px; height: 42px; flex: none; border-radius: 13px; border: 1px solid var(--border); background: var(--panel); color: var(--text); box-shadow: 0 3px 0 var(--border); font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }
+  #pageTitle { flex: 1; font: 700 22px/1.15 "Gowun Batang", serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* "More" page: every section as a tidy list */
+  .more-list { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: 0 4px 0 var(--border); }
+  .more-it { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; border-top: 1px solid var(--border); background: none; color: var(--text); padding: 11px 14px; text-align: left; font: inherit; cursor: pointer; }
+  .more-it:first-child { border-top: 0; }
+  .more-it .e { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; flex: none; background: var(--c); }
+  .more-it b { display: block; font-size: 15px; } .more-it small { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+  .more-it em { margin-left: auto; font-style: normal; color: var(--muted); font-size: 20px; }
+  /* bottom bar */
+  #bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 800; display: flex; justify-content: space-around; background: var(--panel); border-top: 2px solid var(--border); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  #bnav button { border: 0; background: none; color: var(--muted); font: 800 11.5px Nunito, sans-serif; display: grid; justify-items: center; gap: 2px; min-width: 58px; padding: 4px 2px; cursor: pointer; }
+  #bnav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #bnav button.on { color: var(--accent); }
+  /* practice page — calm unit grid (G) */
+  .pr-stat { box-shadow: 0 4px 0 var(--border); }
+  .pr-unit { border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; box-shadow: 0 3px 0 var(--border); }
+  .pr-unit b { font-size: 14px; }
+  .pr-unit.started { border-color: var(--accent); box-shadow: 0 3px 0 var(--accent-d); }
+  .pr-unit.done { border-color: #bfe9d9; box-shadow: 0 3px 0 #bfe9d9; }
+  :root:not([data-theme="dark"]) .pr-unit.done { background: #f2fbf7; }
+  .pr-prog div { background: var(--accent-2); }
+  .pr-top .pr-prog div { background: var(--accent); }
+  .pr-grp summary { font-family: "Gowun Batang", serif; font-size: 16px; padding: 4px 0; }
+  /* practice question — chunky answer cards */
+  .pr-opt { border: 2px solid var(--border); border-radius: 14px; padding: 12px 14px; box-shadow: 0 3px 0 var(--border); }
+  .pr-opt:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--border); }
+  .pr-opt.ok { border-color: var(--accent-2); box-shadow: 0 3px 0 var(--accent-2); }
+  :root:not([data-theme="dark"]) .pr-opt.ok { background: #eafaf3; color: #0f6f52; }
+  .pr-opt.bad { box-shadow: 0 3px 0 #e8a3a3; }
+  .pr-k { border-radius: 7px; }
+  body.pr-focus #bnav { display: none; }
+  /* practice page (2026-12): slim summary + action buttons + Vocabulary/Grammar switch */
+  #prHome { gap: 14px !important; }
+  .pq-langs { display: inline-flex; align-self: flex-start; background: var(--panel); border: 1px solid var(--border); border-radius: 99px; padding: 3px; box-shadow: 0 3px 0 var(--border); }
+  .pq-langs button { border: 0; background: none; color: var(--muted); font: 800 13.5px Nunito, sans-serif; padding: 7px 14px; border-radius: 99px; cursor: pointer; }
+  .pq-langs button.on { background: var(--accent); color: #fff; }
+  .pq-sum { padding: 14px 16px !important; display: grid; gap: 10px; }
+  .pq-row { display: grid; grid-template-columns: 68px minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 14px; }
+  .pq-l { font-weight: 800; } .pq-n { color: var(--muted); font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .pq-bar { height: 8px; background: var(--panel-2); border-radius: 8px; overflow: hidden; } .pq-bar i { display: block; height: 100%; border-radius: 8px; }
+  .pq-acts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 600px) { .pq-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pq-a { --c: #ff7a59; --d: #e9603f; border: 0; border-radius: 16px; background: var(--c); color: #fff; box-shadow: 0 4px 0 var(--d); font: 800 14.5px Nunito, sans-serif; padding: 11px 12px; display: flex; align-items: center; gap: 9px; cursor: pointer; min-height: 50px; text-align: left; }
+  .pq-a span { width: 26px; height: 26px; border-radius: 9px; background: rgba(255,255,255,.25); display: grid; place-items: center; font-size: 12px; flex: none; }
+  .pq-a.c2 { --c: #7c6cff; --d: #5f50e0; } .pq-a.c3 { --c: #1fb98c; --d: #149a73; } .pq-a.c4 { --c: #7d8aa5; --d: #5f6b84; }
+  .pq-a:disabled { opacity: .45; cursor: default; }
+  .pq-a:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--d); }
+  .pq-tabs { display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 4px; box-shadow: 0 3px 0 var(--border); }
+  .pq-tabs button { flex: 1; border: 0; background: none; border-radius: 10px; padding: 9px 6px; font: 800 14.5px Nunito, sans-serif; color: var(--muted); cursor: pointer; }
+  .pq-tabs button small { font-weight: 700; opacity: .8; font-size: 12px; }
+  .pq-tabs button.on { background: var(--accent); color: #fff; }
+  .pq-list .pr-grp { border: 0; padding: 0; margin-top: 6px; }
+  .pq-list .pr-grp summary { list-style: none; display: flex; align-items: baseline; gap: 8px; font: 700 17px "Gowun Batang", serif; padding: 6px 2px; }
+  .pq-list .pr-grp summary::-webkit-details-marker { display: none; }
+  .pq-list .pr-grp summary::before { content: "▸"; color: var(--muted); font-size: 13px; display: inline-block; transition: transform .2s; }
+  .pq-list .pr-grp[open] summary::before { transform: rotate(90deg); }
+  .pq-list .pr-grp summary small { margin-left: auto; font: 700 12.5px Nunito, sans-serif; color: var(--muted); }
+  .pq-list .pr-units { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  @media (max-width: 600px) { .pq-list .pr-units { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pu-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .pu-ok { width: 20px; height: 20px; border-radius: 50%; background: var(--accent-2); color: #fff; font-size: 12px; display: grid; place-items: center; flex: none; }
+  .pr-unit .pr-prog { height: 5px; margin-top: 4px; }
+  /* page intros: the page header already names the page, so the big intro box is hidden.
+     Its explanation opens from the ⓘ button; counts and progress bars stay as a slim strip. */
+  body.in-page:not(.show-intro) main > section > .card:first-child:has(.lesson-title) :is(.lesson-level, .lesson-title, .lesson-intro) { display: none; }
+  body.in-page:not(.show-intro) main > section > .card.intro-only:first-child { display: none; }
+  body.in-page main > section > .card:first-child:has(.lesson-title) { padding: 10px 16px; }
+  body.in-page main > section > .card:first-child:has(.lesson-title) .hint { margin: 4px 0 0 !important; }
+  body.show-intro main > section > .card:first-child .lesson-title { font-size: 20px; margin: 8px 0 4px; }
+  body.show-intro main > section > .card:first-child .lesson-intro { font-size: 14.5px; line-height: 1.55; }
+  .en-count { font-size: 13px; font-weight: 800; color: var(--muted); white-space: nowrap; align-self: center; padding: 0 4px; }
+  /* filters live behind the header's filter button; search stays on the page */
+  body.in-page:not(.show-filters) :is(.ko-toolbar, .en-toolbar, .ur-toolbar) > :is(select, button, label) { display: none !important; }
+  body.in-page:not(.show-filters) #koImportHint { display: none !important; }
+  #pbFilter { display: inline-flex; align-items: center; gap: 5px; }
+  #pbFilter.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  #pbFcount:empty { display: none; }
+  #pbFcount { background: var(--accent); color: #fff; border-radius: 99px; font-size: 11px; min-width: 18px; height: 18px; display: inline-grid; place-items: center; padding: 0 5px; }
+  #pbFilter.on #pbFcount { background: #fff; color: var(--accent-d); }
+  #pbInfo.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  /* filter bars: search on its own line, then two filters per row on phones */
+  @media (max-width: 600px) {
+    .ko-toolbar, .en-toolbar, .ur-toolbar { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .ko-toolbar > .search, .en-toolbar > .search, .ur-toolbar > .search, .ko-toolbar > input[type=text], .ur-toolbar > input[type=text], .en-toolbar > input[type=text] { grid-column: 1 / -1; min-width: 0; }
+    .ko-toolbar select, .en-toolbar select, .ur-toolbar select { width: 100%; min-width: 0; padding: 9px 10px; font-size: 14px; }
+  }
+  /* practice stats: two compact cards + a full-width row */
+  .pr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .pr-stat { padding: 14px; gap: 6px; }
+  .pr-stat .pr-big { font-family: "Gowun Batang", serif; color: var(--accent-d); }
+  .pr-stat:nth-child(3) { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .pr-stat:nth-child(3) .pr-sh { width: 100%; } .pr-stat:nth-child(3) .hint { display: none; }
+  .pr-langs button { padding: 9px; font-size: 14px; }
+  @media (max-width: 600px) { #pageTitle { font-size: 19px; } .hub-top h1 { font-size: 26px; } .hub-t { min-height: 98px; padding: 12px; } }
+
+  /* practice groups: progress ring + unit rows with per-item dots */
+  .pq-stack { display: flex; } .pq-stack i { flex: none; border-radius: 0 !important; } .pq-stack i:first-child { border-radius: 8px 0 0 8px !important; } .pq-stack .pq-lrn { opacity: .35; }
+  .pq-key { display: flex; gap: 14px; font: 700 12px Nunito, sans-serif; color: var(--muted); }
+  .pq-key span { display: inline-flex; align-items: center; gap: 5px; }
+  .pq-key i, .pu-dots i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; background: var(--panel-2); border: 1px solid var(--border); }
+  .pq-key i.s3, .pu-dots i.s3 { background: var(--accent-2); border-color: transparent; }
+  .pq-key i.s2, .pu-dots i.s2 { background: color-mix(in srgb, var(--accent-2) 55%, transparent); border-color: transparent; }
+  .pu-dots i.s1 { background: color-mix(in srgb, var(--accent-2) 28%, transparent); border-color: transparent; }
+  .pq-list { display: grid; gap: 10px; }
+  .pg { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 3px 0 var(--border); overflow: hidden; }
+  .pg > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; }
+  .pg > summary::-webkit-details-marker { display: none; }
+  .pg-ring { width: 44px; height: 44px; flex: none; transform: rotate(-90deg); }
+  .pg-ring circle { fill: none; stroke-width: 4; } .pg-rt { stroke: var(--panel-2); } .pg-rf { stroke-linecap: round; transition: stroke-dasharray .4s; }
+  .pg-ring text { transform: rotate(90deg); transform-origin: 18px 18px; text-anchor: middle; font: 800 9.5px Nunito, sans-serif; fill: var(--text); }
+  .pg.done .pg-ring text { font-size: 14px; fill: var(--gc); }
+  .pg-txt { flex: 1; min-width: 0; display: grid; gap: 2px; } .pg-txt b { font: 700 17px "Gowun Batang", serif; } .pg-txt small { font: 700 12.5px Nunito, sans-serif; color: var(--muted); }
+  .pg-chev { font-size: 22px; color: var(--muted); transition: transform .2s; } .pg[open] .pg-chev { transform: rotate(90deg); }
+  .pg-units { border-top: 1px solid var(--border); display: grid; }
+  .pu-row { display: flex; align-items: center; gap: 12px; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--border); padding: 10px 14px; font: inherit; color: var(--text); cursor: pointer; }
+  .pu-row:last-child { border-bottom: 0; } .pu-row:hover { background: var(--panel-2); }
+  .pu-num { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none; font: 800 12.5px Nunito, sans-serif; background: var(--panel-2); color: var(--muted); }
+  .pu-row.started .pu-num { background: color-mix(in srgb, var(--gc) 22%, transparent); color: var(--text); }
+  .pu-row.done .pu-num { background: var(--gc); color: #fff; }
+  .pu-row.cur { background: color-mix(in srgb, var(--gc) 9%, transparent); } .pu-row.cur .pu-num { box-shadow: 0 0 0 2px var(--gc); }
+  .pu-mid { flex: 1; min-width: 0; display: grid; gap: 3px; }
+  .pu-t { display: flex; align-items: center; gap: 8px; } .pu-t b { font-size: 14px; } .pu-t em { font: 800 10.5px Nunito, sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .05em; color: #fff; background: var(--gc); padding: 2px 7px; border-radius: 99px; }
+  .pu-mid .pr-uprev { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pu-dots { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 2px; }
+  .pg .pu-dots i.s3 { background: var(--gc); } .pg .pu-dots i.s2 { background: color-mix(in srgb, var(--gc) 55%, transparent); } .pg .pu-dots i.s1 { background: color-mix(in srgb, var(--gc) 28%, transparent); }
+  .pu-go { color: var(--muted); font-size: 13px; flex: none; } .pu-row.cur .pu-go { color: var(--gc); }
+
+  /* unit ratings: good / almost / unknown */
+  .r-g { --r: #1fb98c; } .r-a { --r: #f2a93b; } .r-u { --r: #ef5b5b; }
+  .pu-rate { display: flex; gap: 6px; flex: none; }
+  .pu-rate button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--r); background: transparent; padding: 0; cursor: pointer; opacity: .55; }
+  .pu-rate button.on { background: var(--r); opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--r) 25%, transparent); }
+  .pu-rate button:hover { opacity: 1; }
+  .pg-pill { flex: none; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--r); color: #fff; font: 800 11.5px Nunito, sans-serif; display: grid; place-items: center; }
+  .pq-rate { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font: 800 12.5px Nunito, sans-serif; color: var(--muted); }
+  .pq-rate > span { margin-right: 2px; }
+  .pq-rb { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--r); background: color-mix(in srgb, var(--r) 10%, var(--panel)); color: var(--text); border-radius: 99px; padding: 6px 12px; font: 800 13px Nunito, sans-serif; cursor: pointer; }
+  .pq-rb i { width: 10px; height: 10px; border-radius: 50%; background: var(--r); }
+  .pq-rb small { color: var(--muted); font-weight: 700; }
+  .pq-rb:disabled { opacity: .4; cursor: default; }
+  @media (max-width: 600px) { .pq-rate > span { width: 100%; } .pq-rb { flex: 1; justify-content: center; padding: 7px 6px; } }
+
+  /* per-word ratings */
+  .pu-wb { flex: none; border: 1px solid var(--border); background: var(--panel); color: var(--muted); border-radius: 99px; padding: 4px 10px; font: 800 12px Nunito, sans-serif; cursor: pointer; }
+  .pu-wb.on { background: var(--gc); color: #fff; border-color: transparent; }
+  .pu-row .pg-pill { min-width: 20px; height: 20px; font-size: 11px; }
+  .pu-words { border-bottom: 1px solid var(--border); background: var(--panel-2); padding: 6px 10px 10px 54px; display: grid; gap: 4px; }
+  .pw { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); }
+  .pw.rated { background: color-mix(in srgb, var(--r) 12%, var(--panel)); border-color: color-mix(in srgb, var(--r) 45%, var(--border)); }
+  .pw-w { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .pw-w b { font-size: 16px; } .pw-w small { color: var(--muted); font-weight: 700; } .pw-w span { color: var(--muted); font-size: 13px; }
+  .pw-m { color: var(--accent-2); font-weight: 800; font-size: 13px; }
+  .pr-wr { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; font: 800 12.5px Nunito, sans-serif; color: var(--muted); }
+  .pr-wr .pq-rb.on, .pq-rb.on { background: var(--r); color: #fff; } .pq-rb.on i { background: #fff; }
+  @media (max-width: 600px) { .pu-row .pg-pill { display: none; } .pu-row { gap: 9px; } .pu-words { padding-left: 10px; } .pr-wr > span { width: 100%; } .pr-wr .pq-rb { flex: 1; justify-content: center; } }
+
+  /* practice top: progress left, Mixed/Mistakes right */
+  #prHome { display: flex; flex-direction: column; gap: 14px !important; }
+  .pq-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: stretch; }
+  .pq-top .pq-sum { margin: 0; padding: 14px 16px !important; gap: 14px; align-content: center; }
+  .pq-top .pq-row { display: grid; grid-template-columns: none; gap: 6px; }
+  .pq-rh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .pq-rh .pq-n { font-size: 12px; text-align: right; white-space: normal; }
+  .pq-side { display: grid; gap: 10px; grid-auto-rows: 1fr; min-width: 130px; }
+  .pq-side .pq-a { min-height: 0; padding: 10px 14px; }
+  .pq-side .pq-a small { opacity: .85; font-weight: 700; margin-left: 2px; }
+  @media (max-width: 420px) { .pq-side { min-width: 112px; } .pq-side .pq-a { padding: 9px 10px; font-size: 13.5px; } }
+
+  /* language + vocab/grammar pills on one row */
+  .pq-bar1 { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pq-vg button.on { background: var(--text); color: var(--bg); }
+  @media (max-width: 440px) { .pq-bar1 { flex-wrap: nowrap; } .pq-urx { display: none; } .pq-bar1 .pq-langs button { padding: 7px 10px; font-size: 13px; } }
+
+  /* groups as square boxes; the open one's units appear full-width right under its row */
+  .pq-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); grid-auto-flow: row dense; gap: 10px; }
+  @media (max-width: 600px) { .pq-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
+  .pgs { position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 8px; text-align: center;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 3px 0 var(--border); color: var(--text); font: inherit; cursor: pointer; min-width: 0; }
+  .pgs:hover { border-color: var(--gc); }
+  .pgs.sel { border: 2px solid var(--gc); box-shadow: 0 3px 0 var(--gc); }
+  .pgs.done { background: color-mix(in srgb, var(--gc) 12%, var(--panel)); }
+  .pgs .pg-ring { width: 40px; height: 40px; }
+  .pgs-t { display: grid; line-height: 1.1; min-width: 0; max-width: 100%; }
+  .pgs-t small { font: 800 10.5px Nunito, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .pgs-t b { font: 700 16px "Gowun Batang", serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pgs-t b.pgs-g { font-size: 13px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .pgs-s { font: 700 11px Nunito, sans-serif; color: var(--muted); }
+  .pgs-pills { display: flex; gap: 3px; justify-content: center; }
+  .pgs-pills .pg-pill { min-width: 16px; height: 16px; font-size: 9.5px; padding: 0 4px; }
+  .pgs-panel { grid-column: 1 / -1; }
+  .pgp-h { display: flex; align-items: baseline; gap: 10px; padding: 12px 14px; flex-wrap: wrap; }
+  .pgp-h b { font: 700 17px "Gowun Batang", serif; } .pgp-h small { font: 700 12.5px Nunito, sans-serif; color: var(--muted); flex: 1; }
+  .pgp-x { border: 0; background: var(--panel-2); color: var(--muted); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; align-self: center; }
+  @media (max-width: 600px) { .pgs-t small { display: none; } .pg .pu-dots { gap: 2px; } .pg .pu-dots i { width: 7px; height: 7px; border-radius: 2px; } .pgs .pg-ring { width: 34px; height: 34px; } .pgs-t b { font-size: 14px; } .pgs-t b.pgs-g { font-size: 12px; } .pgs { padding: 8px 6px; border-radius: 14px; } }
+
+  /* ---- livelier practice page ---- */
+  .pq-hero { background: linear-gradient(135deg, #7c6cff 0%, #4aa8ff 100%); color: #fff; border-radius: 22px; box-shadow: 0 5px 0 #5f50e0; position: relative; overflow: hidden; border: 0 !important; }
+  .pq-hero::after { content: "가"; position: absolute; right: -6px; bottom: -28px; font: 800 96px "Gowun Batang", serif; color: rgba(255,255,255,.12); pointer-events: none; }
+  .pq-hero .pq-l { font-size: 14.5px; } .pq-hero .pq-n { color: rgba(255,255,255,.85); } .pq-hero .pq-n b { color: #fff; font-size: 18px; font-weight: 900; }
+  .pq-hero .pq-bar { background: rgba(255,255,255,.25); height: 9px; }
+  .pq-hero .pq-stack .pq-lrn { opacity: .45; }
+  .pq-side .pq-a { border-radius: 20px; font-size: 15px; }
+  .pq-h { font: 800 15px Nunito, sans-serif; color: var(--text); margin: 4px 2px -4px; }
+  .pq-rate > .pq-h { margin: 0 4px 0 0; }
+  .pgs { background: var(--gc); color: #fff; border: 0; box-shadow: 0 5px 0 var(--gd); border-radius: 22px; overflow: hidden; transition: transform .12s; }
+  .pgs:hover { transform: translateY(-2px); }
+  .pgs:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--gd); }
+  .pgs .pg-rt { stroke: rgba(255,255,255,.3); } .pgs .pg-ring text { fill: #fff; }
+  .pgs.done .pg-ring text { fill: #fff; }
+  .pgs-t small, .pgs-s { color: rgba(255,255,255,.85); }
+  .pgs-t b { font-weight: 700; }
+  .pgs-e { position: absolute; left: 8px; top: 6px; font-size: 18px; opacity: .9; }
+  .pgs.sel { border: 0; box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--gc), 0 5px 0 6px var(--gd); }
+  .pgs.done { background: var(--gc); }
+  .pgs.done::after { content: "⭐"; position: absolute; right: 8px; top: 6px; font-size: 16px; }
+  .pgs .pg-pill { box-shadow: 0 0 0 1.5px #fff; }
+  .pgs::before { content: ""; position: absolute; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.12); right: -30px; bottom: -36px; }
+  .pgs-panel { border: 2px solid var(--gc) !important; box-shadow: 0 4px 0 var(--gd) !important; }
+  .pgp-h { background: color-mix(in srgb, var(--gc) 14%, var(--panel)); }
+  .pq-hero .pq-l { white-space: nowrap; }
+  @media (max-width: 600px) { .pq-hero .pq-lx { display: none; } .pgs { border-radius: 18px; } .pgs-e { font-size: 15px; left: 6px; top: 4px; } .pq-hero::after { font-size: 80px; } .pq-hero .pq-n b { font-size: 16px; } }
+
+  .pgp-rate { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 14px 12px; background: color-mix(in srgb, var(--gc) 14%, var(--panel)); font: 800 12.5px Nunito, sans-serif; color: var(--muted); }
+  @media (max-width: 600px) { .pgp-rate > span { width: 100%; } .pgp-rate .pq-rb { flex: 1; justify-content: center; padding: 7px 4px; } }
+
+  /* pop-up video player for "used in your videos" timestamps */
+  #vpop { position: fixed; inset: 0; z-index: 2000; background: rgba(10,8,6,.6); display: grid; place-items: center; padding: 16px; }
+  .vpop-box { width: min(720px, 100%); background: var(--panel); border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+  .vpop-h { display: flex; align-items: center; gap: 10px; padding: 10px 14px; } .vpop-h b { flex: 1; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vpop-x { border: 0; background: var(--panel-2); color: var(--text); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+  .vpop-v { aspect-ratio: 16 / 9; background: #000; } .vpop-v iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .vpop-f { padding: 10px 14px; text-align: right; } .vpop-f a { color: var(--accent); font-weight: 800; font-size: 13px; text-decoration: none; }
+  .pw-vid { flex: none; font: 800 11.5px Nunito, sans-serif; color: var(--text); text-decoration: none; background: var(--panel-2); border: 1px solid var(--border); border-radius: 99px; padding: 3px 8px; }
+  .pw-vid:hover { border-color: var(--accent); }
+  .pr-ltog { margin-left: auto; }
+  /* the Video page's fallback button + transcript links were showing as plain blue links */
+  a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .vt-fallback a.btn { background: var(--accent); color: #fff; border-radius: 14px; padding: 10px 16px; font-weight: 800; box-shadow: 0 3px 0 var(--accent-d); }
 </style>
 <script>
   // Apply saved theme before paint to avoid a flash
@@ -1165,6 +1441,23 @@
 </header>
 
 <main>
+  <!-- HOME (Playground) -->
+  <section id="home" style="display:none">
+    <div class="hub-top">
+      <h1><img src="icons/icon-512.png" alt=""> Language App</h1>
+      <div class="hub-fl"><button data-applang-btn="ko" type="button" aria-label="Korean">🇰🇷</button><button data-applang-btn="ur" type="button" aria-label="Urdu">🇵🇰</button></div>
+    </div>
+    <button class="hub-hero" id="hubHero" type="button"></button>
+    <div id="hubBody"></div>
+    <div class="hub-set">
+      <button class="btn ghost sm" type="button" data-proxy="themeToggle" id="hubTheme">🌙 Dark mode</button>
+      <button class="btn ghost sm" type="button" data-proxy="progSave">💾 Save progress</button>
+      <button class="btn ghost sm" type="button" data-proxy="progLoad">📂 Restore</button>
+    </div>
+  </section>
+  <!-- page header shown on every section page -->
+  <div id="pageBar"><button class="pb-back" id="pbBack" type="button" aria-label="Back">‹</button><div id="pageTitle"></div><button class="btn ghost sm" type="button" id="pbFilter" aria-label="Filters" title="Filters"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span id="pbFcount"></span></button><button class="btn ghost sm" type="button" id="pbInfo" aria-label="About this page" title="About this page">ⓘ</button><button class="btn ghost sm" type="button" data-proxy="themeToggle" aria-label="Toggle dark mode">🌙</button></div>
+  <section id="view-more" style="display:none; flex-direction:column; gap:6px"></section>
   <div class="toolbar">
     <div class="tabs">
       <button class="tab" data-view="lesson">📖 Lesson</button>
@@ -1652,8 +1945,7 @@
       <span class="lesson-level">Grammar reference · 종결어미</span>
       <h2 class="lesson-title">Korean Sentence Endings</h2>
       <p class="lesson-intro">Every 종결어미 (sentence-final ending) in one searchable list — across all speech levels, sentence types, and the nuance endings like <strong>-거든요</strong>. Filter by <em>level</em> and <em>type</em>, or search the ending or its meaning.</p>
-      <div class="en-progress"><div class="en-progress-bar" id="endBar"></div></div>
-      <p class="hint" id="endCount" style="margin-top:2px"></p>
+      <div class="en-progress" hidden><div class="en-progress-bar" id="endBar"></div></div>
     </div>
     <div class="en-toolbar">
       <input class="search en-search" id="endSearch" type="text" placeholder="Search ending or meaning… (e.g. 거든, want, promise)" />
@@ -1682,6 +1974,7 @@
         <option value="conn">Connective</option>
         <option value="mod">Modifier / nominal</option>
       </select>
+      <span class="en-count" id="endCount"></span>
     </div>
     <div class="en-list" id="endList"></div>
   </section>
@@ -1756,6 +2049,13 @@
 
   <p class="footer-note">Tip: use Export regularly to back up your ideas to a file. Data lives only in this browser.</p>
 </main>
+<nav id="bnav" aria-label="Main">
+  <button type="button" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</button>
+  <button type="button" data-nav="prac"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Practice</button>
+  <button type="button" data-nav="words"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6"/></svg>Words</button>
+  <button type="button" data-nav="grammar"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Grammar</button>
+  <button type="button" data-nav="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>More</button>
+</nav>
 
 <script>
 /* Graded reading articles (original texts) — loaded into the Text tab */
@@ -8337,7 +8637,7 @@ var READING_ARTICLES = [
     });
     var pct = KO_ENDINGS.length ? Math.round((list.length / KO_ENDINGS.length) * 100) : 0;
     $("endBar").style.width = pct + "%";
-    $("endCount").textContent = list.length + " of " + KO_ENDINGS.length + " endings";
+    $("endCount").textContent = list.length + (list.length === 1 ? " ending" : " endings");
     if (!list.length) { $("endList").innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="big">🔍</div>No endings match.</div>'; return; }
     $("endList").innerHTML = list.map(function (r) {
       return '<div class="en-card">' +
@@ -10593,7 +10893,7 @@ var READING_ARTICLES = [
   // =====================================================================
   var PR_KEY = "langAppPractice.v1", PR_UNIT = 20, PR_SESSION = 15;
   var PR = urLoad(PR_KEY, {});
-  if (!PR.ko) PR.ko = {}; if (!PR.ur) PR.ur = {}; if (!PR.miss) PR.miss = { ko: {}, ur: {} };
+  if (!PR.ko) PR.ko = {}; if (!PR.ur) PR.ur = {}; if (!PR.miss) PR.miss = { ko: {}, ur: {} }; delete PR.rate; if (!PR.wr) PR.wr = { ko: {}, ur: {} }; if (!PR.opt) PR.opt = {};
   function prSave() { urSave(PR_KEY, PR); }
   function prLang() { return appLang === "ur" ? "ur" : "ko"; }
   function prS(lang, id) { return PR[lang][id] || 0; }
@@ -10630,7 +10930,26 @@ var READING_ARTICLES = [
     return (PR_DATA[lang] = { words: words, gram: gram, wu: wu, gu: gu });
   }
   function prUnit(lang, id) { var D = prData(lang); return (id[0] === "w" ? D.wu : D.gu).filter(function (u) { return u.id === id; })[0]; }
-  function prDone(lang, items) { var n = 0; items.forEach(function (it) { if (prS(lang, it.id) >= 3) n++; }); return n; }
+  var PRX = { ts: 0, lang: "" };
+  function prExt(lang) { // ids known outside Practice: word lists, grammar lists, flashcards (cached briefly)
+    if (PRX.lang === lang && Date.now() - PRX.ts < 1500) return PRX.m;
+    var m = {}, D = prData(lang);
+    try {
+      if (lang === "ko") {
+        var ls = koLearnedSet(), wm = compWordMap(), o = srsLoad(), gk = gliKnownSet();
+        D.words.forEach(function (it) { var w = wm[it.wkey], st = o.words[it.wkey]; if ((w && ls.has(w.rank)) || (st && st.i >= 7)) m[it.id] = 1; });
+        D.gram.forEach(function (it) { var st = o.grammar[it.gid]; if (gk.has(it.gid) || (st && st.i >= 21)) m[it.id] = 1; });
+      } else {
+        var ul = urLoad("langAppUrLearned.v1", {}), ug = urLoad("langAppUrGKnown.v1", {});
+        D.words.forEach(function (it) { if (it.w && ul[it.w.id]) m[it.id] = 1; });
+        D.gram.forEach(function (it) { if (ug[it.id]) m[it.id] = 1; });
+      }
+    } catch (e) {}
+    PRX = { ts: Date.now(), lang: lang, m: m };
+    return m;
+  }
+  function prKnown(lang, it) { return prS(lang, it.id) >= 3 || PR.wr[lang][it.id] === "g" || !!prExt(lang)[it.id]; }
+  function prDone(lang, items) { var n = 0; items.forEach(function (it) { if (prKnown(lang, it)) n++; }); return n; }
 
   // ---------- gaps ----------
   function prIsUr(lang) { return lang === "ur"; }
@@ -10737,7 +11056,7 @@ var READING_ARTICLES = [
       gap = prWordGap(lang, it);
       var fq = lang === "ur" ? prFormQ(it) : null;
       if (s === 0) types = ["mean"];
-      else if (s === 1) { types = ["rev"]; if (gap) types.push("cloze", "cloze"); if (lang === "ko") types.push("listen"); if (lang === "ur" && (it.g === "m" || it.g === "f")) types.push("gender", "gender"); }
+      else if (s === 1) { types = ["rev"]; if (gap) types.push("cloze", "cloze"); if (lang === "ko" && !PR.opt.noListen) types.push("listen"); if (lang === "ur" && (it.g === "m" || it.g === "f")) types.push("gender", "gender"); }
       else { types = ["type"]; if (fq) types.push("form"); }
     } else {
       gap = prGramGap(lang, it);
@@ -10793,8 +11112,8 @@ var READING_ARTICLES = [
     var l = prVidList(it, lang); if (!l.length) return "";
     var gL = it.kind === "g";
     return '<div class="pr-vids"><b>' + (lang === "ur" ? "🎧 Heard in the podcast" : gL ? "🎬 Heard in your videos" : "🎬 Used in your videos") + (gL ? ' <small class="hint">(lines that use this pattern)</small>' : '') + '</b>' + l.slice(0, gL ? 3 : 4).map(function (v) {
-      return '<div class="pr-vrow"><span>' + esc(v.title) + '</span> ' + (v.lines ? [] : v.ts).map(function (t) { return '<a href="https://www.youtube.com/watch?v=' + v.id + '&t=' + t + 's" target="_blank" rel="noopener">▶ ' + koFmtTime(t) + '</a>'; }).join(" ") +
-        (v.lines ? v.lines.map(function (h) { return '<div class="pr-vline"><span class="' + (lang === "ur" ? "pr-ur" : "pr-ko") + '">' + esc(h.s) + '</span><small>' + esc(h.en) + ' · <a href="https://www.youtube.com/watch?v=' + v.id + '&t=' + h.t + 's" target="_blank" rel="noopener">▶ ' + koFmtTime(h.t) + '</a></small></div>'; }).join("") : "") + '</div>';
+      return '<div class="pr-vrow"><span>' + esc(v.title) + '</span> ' + (v.lines ? [] : v.ts).map(function (t) { return '<a href="https://www.youtube.com/watch?v=' + v.id + '&t=' + t + 's" target="_blank" rel="noopener" data-vpop="' + v.id + '" data-vt="' + t + '">▶ ' + koFmtTime(t) + '</a>'; }).join(" ") +
+        (v.lines ? v.lines.map(function (h) { return '<div class="pr-vline"><span class="' + (lang === "ur" ? "pr-ur" : "pr-ko") + '">' + esc(h.s) + '</span><small>' + esc(h.en) + ' · <a href="https://www.youtube.com/watch?v=' + v.id + '&t=' + h.t + 's" target="_blank" rel="noopener" data-vpop="' + v.id + '" data-vt="' + h.t + '">▶ ' + koFmtTime(h.t) + '</a></small></div>'; }).join("") : "") + '</div>';
     }).join("") + (l.length > 4 ? '<div class="pr-vrow hint">+' + (l.length - 4) + ' more videos</div>' : '') + '</div>';
   }
 
@@ -10805,6 +11124,7 @@ var READING_ARTICLES = [
     var lang = prLang(), D = prData(lang), pool;
     if (mode === "unit") pool = prUnit(lang, unitId).items;
     else if (mode === "miss") pool = D.words.concat(D.gram).filter(function (it) { return PR.miss[lang][it.id]; });
+    else if (mode.indexOf("rate-") === 0) { var rk = mode.slice(5), src = D.words.concat(D.gram); if (unitId) { src = []; unitId.split(",").forEach(function (id) { var uu = prUnit(lang, id); if (uu) src = src.concat(uu.items); }); } pool = src.filter(function (it) { return PR.wr[lang][it.id] === rk; }); }
     else if (mode === "wnext" || mode === "gnext") {
       var us = mode === "wnext" ? D.wu : D.gu, u = us.filter(function (x) { return prDone(lang, x.items) < x.items.length; })[0] || us[0];
       unitId = u.id; mode = "unit"; pool = u.items;
@@ -10813,9 +11133,10 @@ var READING_ARTICLES = [
       if (pool.length < PR_SESSION) pool = pool.concat(D.wu[0].items, D.gu[0].items);
     }
     if (!pool.length) return;
+    var whole = mode === "unit" || (mode.indexOf("rate-") === 0 && unitId); // a unit or one pack: go through every word once
     var open = pool.filter(function (it) { return prS(lang, it.id) < 3; });
-    var list = open.length ? open : pool;
-    list = prShuf(list).sort(function (a, b) { return prS(lang, a.id) - prS(lang, b.id); }).slice(0, PR_SESSION);
+    var list = whole ? pool.slice() : (open.length ? open : pool);
+    if (!whole) list = prShuf(list).sort(function (a, b) { return prS(lang, a.id) - prS(lang, b.id); }).slice(0, PR_SESSION);
     PQ = { lang: lang, mode: mode, unit: unitId, queue: prShuf(list), i: 0, score: 0, total: 0, wrong: [], mastered: 0, requeued: {}, q: null, done: false };
     prNext();
   }
@@ -10872,8 +11193,11 @@ var READING_ARTICLES = [
   var PR_TITLES = { gender: "Masculine or feminine?", form: "Pick the right form", mean: "What does it mean?", gmean: "What does this pattern mean?", rev: "How do you say this?", listen: "🎧 Listen — which word did you hear?", cloze: "Fill the gap", gpat: "Which pattern fits this meaning?", gcloze: "Which pattern fills the gap?", type: "Type it", order: "Build the sentence" };
   function prPageHead() {
     var L = PQ.lang, u = PQ.mode === "unit" && prUnit(L, PQ.unit);
-    var what = u ? u.t : PQ.mode === "miss" ? "My mistakes" : "Mixed practice";
+    var what = u ? u.t : PQ.mode === "miss" ? "My mistakes" : PQ.mode === "rate-g" ? "Good words" : PQ.mode === "rate-a" ? "Almost-known words" : PQ.mode === "rate-u" ? "Unknown words" : "Mixed practice";
+    if (PQ.mode.indexOf("rate-") === 0 && PQ.unit) { var pids = PQ.unit.split(","), pa = prUnit(L, pids[0]), pb = prUnit(L, pids[pids.length - 1]);
+      if (pa && pb) what += " · " + (pa.id[0] === "w" ? "Words " + pa.t.replace(/^Words /, "").split("–")[0] + "–" + pb.t.split("–").pop() : pa.sec); }
     return '<div class="pr-page-head"><span class="pr-page-t">✍️ Practice · ' + (L === "ur" ? "🇵🇰 Urdu" : "🇰🇷 Korean") + '</span><span class="pr-page-u">' + esc(what) + (u && u.sec ? ' · ' + esc(u.sec) : '') + '</span>' +
+      (L === "ko" ? '<button class="btn ghost sm pr-ltog" data-pr="ltog" title="Listening questions">' + (PR.opt.noListen ? '🔇 Listening off' : '🎧 Listening on') + '</button>' : '') +
       '<button class="btn ghost sm" data-pr="home">← Exit<span class="pr-exit-long"> practice (Esc)</span></button></div>';
   }
   function prDraw() {
@@ -10887,9 +11211,9 @@ var READING_ARTICLES = [
       var unit = PQ.mode === "unit" && prUnit(L, PQ.unit), nextU = null;
       if (unit) { var us = unit.id[0] === "w" ? prData(L).wu : prData(L).gu, k = us.indexOf(unit); nextU = us[k + 1]; }
       b.innerHTML = prPageHead() + '<div class="card pr-card pr-center"><h3>' + (PQ.score / Math.max(1, PQ.total) >= 0.8 ? "🎉 " : "") + PQ.score + ' / ' + PQ.total + ' correct</h3>' +
-        '<p class="hint">' + PQ.mastered + ' item' + (PQ.mastered === 1 ? "" : "s") + ' newly mastered' + (unit ? ' · ' + esc(unit.t) + ': ' + prDone(L, unit.items) + '/' + unit.items.length + ' mastered' : '') + '</p>' +
+        '<p class="hint">' + PQ.mastered + ' item' + (PQ.mastered === 1 ? "" : "s") + ' newly mastered' + (unit ? ' · ' + esc(unit.t) + ': ' + prDone(L, unit.items) + ' mastered' : '') + '</p>' +
         (PQ.wrong.length ? '<div class="pr-wrong"><b>To go over:</b>' + PQ.wrong.map(function (it) { return '<div>' + prQText(it.q, L) + (it.ro ? ' <span class="pr-ro">' + esc(it.ro) + '</span>' : '') + ' — ' + esc(prShort(it.en)) + '</div>'; }).join("") + '</div>' : '') +
-        '<div class="pr-acts">' + (unit ? '<button class="btn" data-pr="unit" data-pru="' + unit.id + '">↻ Again</button>' + (nextU ? '<button class="btn" data-pr="unit" data-pru="' + nextU.id + '">Next: ' + esc(nextU.t) + ' ▶</button>' : '') : '<button class="btn" data-pr="' + PQ.mode + '">↻ Another round</button>') +
+        '<div class="pr-acts">' + (unit ? '<button class="btn" data-pr="unit" data-pru="' + unit.id + '">↻ Again</button>' + (nextU ? '<button class="btn" data-pr="unit" data-pru="' + nextU.id + '">Next: ' + esc(nextU.t) + ' ▶</button>' : '') : '<button class="btn" data-pr="' + PQ.mode + '"' + (PQ.unit && PQ.mode !== "unit" ? ' data-pru="' + PQ.unit + '"' : '') + '">↻ Another round</button>') +
         '<button class="btn ghost" data-pr="home">← All units</button></div></div>';
       return;
     }
@@ -10899,7 +11223,8 @@ var READING_ARTICLES = [
     else if (q.type === "rev" || q.type === "gpat") h += '<div class="pr-prompt pr-en-big">' + esc(q.type === "gpat" ? prShort(it.en) : it.en) + (it.p && it.kind === "w" ? ' <small>(' + esc((typeof KO_POS_LABEL !== "undefined" && KO_POS_LABEL[it.p]) || it.p) + ')</small>' : '') + '</div>';
     else if (q.type === "gender") h += '<div class="pr-prompt">' + prQText(it.q, L, true) + ' ' + prSay(it.q, L) + '<div class="pr-ro">' + esc(it.ro || "") + ' — ' + esc(it.en) + '</div></div>';
     else if (q.type === "form") h += '<div class="pr-prompt">' + prQText(it.q, L, true) + '<div class="pr-ro">' + esc(it.ro || "") + ' — ' + esc(it.en) + '</div><div class="pr-en-big" style="margin-top:6px">' + esc(q.form.label) + '</div></div>';
-    else if (q.type === "listen") h += '<div class="pr-prompt"><button class="btn" data-gmsay="' + esc(it.q) + '">🔊 Play again</button></div>';
+    else if (q.type === "listen") h += '<div class="pr-prompt"><button class="btn" data-gmsay="' + esc(it.q) + '">🔊 Play again</button></div>' +
+      (q.res ? '' : '<div class="pr-hint"><button class="pr-link" data-pr="lskip">Can\'t listen now — skip</button> · <button class="pr-link" data-pr="loff">Turn off listening questions</button></div>');
     else if (q.type === "cloze" || q.type === "gcloze") h += '<div class="pr-prompt pr-sent ' + (L === "ur" ? "pr-ur" : "pr-ko") + '">' + (q.res ? esc(it.ex) : q.gap) + '</div>' + (it.exEn ? '<div class="pr-hint">' + esc(it.exEn) + '</div>' : '') + (q.type === "cloze" ? '<div class="pr-hint">(' + esc(it.en) + ')</div>' : '');
     else if (q.type === "type") h += '<div class="pr-prompt pr-en-big">' + esc(it.en) + '</div>' + (q.gap ? '<div class="pr-prompt pr-sent ' + (L === "ur" ? "pr-ur" : "pr-ko") + '">' + q.gap + '</div>' : '') +
       '<div class="pr-typerow"><input id="prType" class="search ' + (L === "ur" ? "" : "") + '" autocomplete="off" placeholder="' + (L === "ur" ? "Type it in Urdu script or Roman Urdu…" : "Type it in Hangul…") + '"' + (q.res ? ' disabled value="' + esc(q.given || "") + '"' : '') + '><button class="btn" id="prCheck"' + (q.res ? ' disabled' : '') + '>Check</button></div>' +
@@ -10920,44 +11245,112 @@ var READING_ARTICLES = [
       h += '<div class="pr-fb ' + q.res + '"><b>' + (q.res === "ok" ? (up === 3 && q.before === 2 ? "✓ Correct — mastered! ⭐" : "✓ Correct") : "✗ Not quite") + '</b>' +
         (q.res === "bad" && q.type === "order" ? '<div class="pr-ans ' + (L === "ur" ? "pr-ur" : "pr-ko") + '">' + esc(it.ex) + '</div>' : '') +
         (q.res === "bad" && q.type === "type" ? '<div>Answer: ' + prQText(it.q, L) + (it.ro ? ' <span class="pr-ro">' + esc(it.ro) + '</span>' : '') + '</div>' : '') +
-        prInfo(q) + '<div class="pr-acts"><button class="btn" id="prNext">Next ▶</button>' + (q.res === "bad" && (q.type === "type" || q.type === "order") && q.given !== null ? '<button class="btn ghost sm" data-pr="override">Mine was right too — count it</button>' : '') + '</div></div>';
+        prInfo(q) + '<div class="pr-wr"><span>How well do you know it?</span>' + [["g", "Good"], ["a", "Almost"], ["u", "Unknown"]].map(function (x) { return '<button class="pq-rb r-' + x[0] + (PR.wr[L][it.id] === x[0] ? ' on' : '') + '" data-pr="wrate" data-prid="' + esc(it.id) + '" data-prr="' + x[0] + '"><i></i>' + x[1] + '</button>'; }).join("") + '</div>' + '<div class="pr-acts"><button class="btn" id="prNext">Next ▶</button>' + (q.res === "bad" && (q.type === "type" || q.type === "order") && q.given !== null ? '<button class="btn ghost sm" data-pr="override">Mine was right too — count it</button>' : '') + '</div></div>';
     }
     b.innerHTML = prPageHead() + '<div class="card pr-card">' + hd + h + '</div>';
     var nx = $("prNext"); if (nx) nx.focus();
   }
 
-  // ---------- home ----------
+  // ---------- home (2026-12 layout: slim summary, action buttons, Vocabulary/Grammar switch) ----------
+  var prTab = "w", pgOpen = {}, puOpen = {};
+  var PQ_PAL = [["#1fb98c", "#149a73", "🌱"], ["#4aa8ff", "#2a86da", "🐳"], ["#7c6cff", "#5f50e0", "🔮"], ["#ff6fa3", "#e04f86", "🌸"], ["#ff7a59", "#e9603f", "🦊"], ["#f2a93b", "#d68b1c", "🍯"], ["#4cc26b", "#349a50", "🐢"], ["#36b9c9", "#1f98a8", "🧊"]];
   function prRenderHome() {
     var L = prLang(), D = prData(L), wDone = prDone(L, D.words), gDone = prDone(L, D.gram), nMiss = Object.keys(PR.miss[L]).length;
-    var lname = L === "ur" ? "Urdu" : "Korean";
-    $("prLangName").textContent = lname;
-    function stat(icon, label, done, tot, mode) {
-      return '<div class="card pr-stat"><div class="pr-sh">' + icon + ' ' + label + '</div><div class="pr-big">' + done + ' <small>/ ' + tot + ' mastered</small></div><div class="pr-prog"><div style="width:' + (100 * done / Math.max(1, tot)).toFixed(1) + '%"></div></div><button class="btn" data-pr="' + mode + '">▶ Continue</button></div>';
+    $("prLangName").textContent = L === "ur" ? "Urdu" : "Korean";
+    function cnt(items) { var c = { m: 0, l: 0, n: 0 }; items.forEach(function (it) { if (prKnown(L, it)) c.m++; else if (it.id in PR[L] || PR.wr[L][it.id]) c.l++; else c.n++; }); return c; }
+    function bar(label, items, col) {
+      var c = cnt(items), t = Math.max(1, items.length);
+      return '<div class="pq-row"><div class="pq-rh"><span class="pq-l">' + label + '</span><span class="pq-n"><b>' + c.m.toLocaleString() + '</b> known' + (c.l ? '<span class="pq-lx"> · ' + c.l.toLocaleString() + ' learning</span>' : '') + '</span></div><div class="pq-bar pq-stack"><i style="width:' + (c.m ? Math.max(3, 100 * c.m / t) : 0).toFixed(2) + '%;background:' + col + '"></i><i class="pq-lrn" style="width:' + (100 * c.l / t).toFixed(2) + '%;background:' + col + '"></i></div></div>';
     }
-    function tile(u) {
-      var d = prDone(L, u.items), st = 0; u.items.forEach(function (it) { if (it.id in PR[L]) st++; });
-      return '<button class="pr-unit' + (d === u.items.length ? ' done' : st ? ' started' : '') + '" data-pr="unit" data-pru="' + u.id + '"><b>' + esc(u.t) + '</b><span class="pr-uprev ' + (L === "ur" ? "pr-ur" : "") + '">' + esc(u.items.slice(0, 3).map(function (x) { return x.q; }).join(L === "ur" ? "، " : ", ")) + '</span><div class="pr-prog"><div style="width:' + (100 * d / u.items.length) + '%"></div></div><small>' + d + '/' + u.items.length + (d === u.items.length ? ' ⭐' : '') + '</small></button>';
+    function ring(pc, col) {
+      var r = 15, C = 2 * Math.PI * r;
+      return '<svg class="pg-ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="' + r + '" class="pg-rt"/><circle cx="18" cy="18" r="' + r + '" class="pg-rf" style="' + (pc > 0 ? '' : 'opacity:0;') + 'stroke:' + col + ';stroke-dasharray:' + (C * pc / 100).toFixed(2) + ' ' + C.toFixed(2) + '"/><text x="18" y="21.5">' + (pc >= 100 ? '✓' : Math.floor(pc) + '%') + '</text></svg>';
     }
-    var wGroups = '';
-    for (var i = 0; i < D.wu.length; i += 10) {
-      var grp = D.wu.slice(i, i + 10), gd = 0, gt = 0; grp.forEach(function (u) { gd += prDone(L, u.items); gt += u.items.length; });
-      var a = grp[0].items[0], first = i * PR_UNIT + 1, last = first + gt - 1;
-      var open = i === 0 || grp.some(function (u) { return u.items.some(function (it) { return it.id in PR[L]; }); }) && gd < gt;
-      wGroups += '<details class="pr-grp"' + (open ? ' open' : '') + '><summary>Words ' + first + '–' + last + ' <small>' + gd + '/' + gt + ' mastered</small></summary><div class="pr-units">' + grp.map(tile).join("") + '</div></details>';
+    var curU = null, RT = [["g", "Good"], ["a", "Almost"], ["u", "Unknown"]];
+    function rcount(items) { var rc = { g: 0, a: 0, u: 0 }; items.forEach(function (it) { var r = PR.wr[L][it.id]; if (r) rc[r]++; }); return rc; }
+    function pills(items) { var rc = rcount(items); return RT.filter(function (r) { return rc[r[0]]; }).map(function (r) { return '<span class="pg-pill r-' + r[0] + '" title="' + r[1] + '">' + rc[r[0]] + '</span>'; }).join(""); }
+    function packRate(us, all) {
+      var rc = rcount(all), ids = us.map(function (u) { return u.id; }).join(",");
+      return '<div class="pgp-rate"><span>Practise this pack:</span>' + RT.map(function (r) { return '<button class="pq-rb r-' + r[0] + '" data-pr="rate-' + r[0] + '" data-pru="' + ids + '"' + (rc[r[0]] ? '' : ' disabled') + '><i></i>' + r[1] + (rc[r[0]] ? ' <small>' + rc[r[0]] + '</small>' : '') + '</button>'; }).join("") + '</div>';
     }
-    var secs = [], bySec = {};
-    D.gu.forEach(function (u) { if (!(u.sec in bySec)) { bySec[u.sec] = []; secs.push(u.sec); } bySec[u.sec].push(u); });
-    var gGroups = secs.map(function (sname, n) {
-      var us = bySec[sname], gd = 0, gt = 0; us.forEach(function (u) { gd += prDone(L, u.items); gt += u.items.length; });
-      return '<details class="pr-grp"' + (n === 0 ? ' open' : '') + '><summary>' + esc(sname) + ' <small>' + gd + '/' + gt + ' mastered</small></summary><div class="pr-units">' + us.map(tile).join("") + '</div></details>';
-    }).join("");
+    function wordList(u) {
+      return '<div class="pu-words">' + u.items.map(function (it) {
+        var r = PR.wr[L][it.id] || "", v = prS(L, it.id);
+        return '<div class="pw' + (r ? ' r-' + r + ' rated' : '') + '"><span class="pw-w"><b class="' + (L === "ur" ? "pr-ur" : "") + '">' + esc(it.q) + '</b>' + (it.ro && L === "ur" ? '<small>' + esc(it.ro) + '</small>' : '') + '<span>' + esc(prShort(it.en)) + '</span></span>' +
+          (prKnown(L, it) ? '<span class="pw-m" title="known">✓</span>' : '') + (function () { var vl = prVidList(it, L)[0]; if (!vl) return ''; var tt = vl.lines && vl.lines[0] ? vl.lines[0].t : vl.ts[0]; return tt == null ? '' : '<a class="pw-vid" href="https://www.youtube.com/watch?v=' + vl.id + '&t=' + tt + 's" target="_blank" rel="noopener" data-vpop="' + vl.id + '" data-vt="' + tt + '" title="' + esc(vl.title) + '">🎬 ' + koFmtTime(tt) + '</a>'; })() +
+          '<span class="pu-rate">' + RT.map(function (x) { return '<button class="r-' + x[0] + (r === x[0] ? ' on' : '') + '" data-pr="wrate" data-prid="' + esc(it.id) + '" data-prr="' + x[0] + '" title="' + x[1] + '" aria-label="' + x[1] + '"></button>'; }).join("") + '</span></div>';
+      }).join("") + '</div>';
+    }
+    function rateBar() {
+      var rc = rcount(D.words.concat(D.gram));
+      return '<div class="pq-rate"><span class="pq-h">🎯 Practise by rating</span>' + [["g", "Good"], ["a", "Almost"], ["u", "Unknown"]].map(function (r) { return '<button class="pq-rb r-' + r[0] + '" data-pr="rate-' + r[0] + '"' + (rc[r[0]] ? '' : ' disabled') + '><i></i>' + r[1] + (rc[r[0]] ? ' <small>' + rc[r[0]] + '</small>' : '') + '</button>'; }).join("") + '</div>';
+    }
+    function tile(u, n) {
+      var c = cnt(u.items), full = c.m === u.items.length, cur = u === curU;
+      var dots = u.items.map(function (it) { var v = prS(L, it.id); return '<i class="s' + (prKnown(L, it) ? 3 : (it.id in PR[L]) ? Math.max(1, v) : 0) + '"></i>'; }).join("");
+      var op = !!puOpen[L + u.id];
+      var rb = pills(u.items) + '<button class="pu-wb' + (op ? ' on' : '') + '" data-pr="uwords" data-pru="' + u.id + '" aria-label="Show words">' + (op ? 'Hide' : 'Rate') + '</button>';
+      return '<div role="button" tabindex="0" class="pu-row' + (full ? ' done' : c.m + c.l ? ' started' : '') + (cur ? ' cur' : '') + (op ? ' open' : '') + '" data-pr="unit" data-pru="' + u.id + '">' +
+        '<span class="pu-num">' + (full ? '✓' : n) + '</span>' +
+        '<span class="pu-mid"><span class="pu-t"><b>' + esc(u.t) + '</b>' + (cur ? '<em>Up next</em>' : '') + '</span><span class="pr-uprev ' + (L === "ur" ? "pr-ur" : "") + '">' + esc(u.items.slice(0, 3).map(function (x) { return x.q; }).join(L === "ur" ? "، " : ", ")) + '</span><span class="pu-dots">' + dots + '</span></span>' +
+        rb + '<span class="pu-go">' + (full ? '↻' : '▶') + '</span></div>' + (op ? wordList(u) : '');
+    }
+    function group(title, us, open, ci) {
+      var P = PQ_PAL[ci % PQ_PAL.length], col = P[0];
+      var all = []; us.forEach(function (u) { all = all.concat(u.items); });
+      var c = cnt(all), pc = 100 * c.m / Math.max(1, all.length), dn = us.filter(function (u) { return prDone(L, u.items) === u.items.length; }).length;
+      var sel = pgOpen[L + prTab] === title, m = /^Words (.+)$/.exec(title);
+      var sub2 = c.m + c.l ? c.m + ' known' : us.length + ' units';
+      var box = '<button class="pgs' + (pc >= 100 ? ' done' : c.m + c.l ? ' started' : '') + (sel ? ' sel' : '') + '" data-pr="pgsel" data-pg="' + esc(title) + '" style="--gc:' + col + ';--gd:' + P[1] + '">' +
+        '<span class="pgs-e">' + P[2] + '</span>' + ring(pc, "#fff") +
+        '<span class="pgs-t">' + (m ? '<small>Words</small><b>' + esc(m[1]) + '</b>' : '<b class="pgs-g">' + esc(title) + '</b>') + '</span><span class="pgs-s">' + sub2 + '</span>' + (pills(all) ? '<span class="pgs-pills">' + pills(all) + '</span>' : '') + '</button>';
+      if (!sel) return box;
+      var sub = c.m + c.l ? (c.m + ' known' + (c.l ? ' · ' + c.l + ' learning' : '') + (dn ? ' · ' + dn + ' unit' + (dn === 1 ? '' : 's') + ' done' : '')) : us.length + ' units · not started';
+      return box + '<div class="pg pgs-panel" style="--gc:' + col + '"><div class="pgp-h"><b>' + esc(title) + '</b><small>' + sub + '</small><button class="pgp-x" data-pr="pgsel" data-pg="' + esc(title) + '" aria-label="Close">✕</button></div>' + packRate(us, all) + '<div class="pg-units">' + us.map(function (u, k) { return tile(u, k + 1); }).join("") + '</div></div>';
+      return '<details class="pg' + (pc >= 100 ? ' done' : c.m + c.l ? ' started' : '') + '"' + (pgOpen[L + prTab + title] ? ' open' : '') + ' data-pg="' + esc(title) + '" style="--gc:' + col + '"><summary>' + ring(pc, col) + '<span class="pg-txt"><b>' + esc(title) + '</b><small>' + sub + '</small></span>' + pills(all) + '<span class="pg-chev">›</span></summary><div class="pg-units">' + us.map(function (u, k) { return tile(u, k + 1); }).join("") + '</div></details>';
+    }
+    var list = "";
+    if (prTab === "w") {
+      curU = D.wu.filter(function (x) { return prDone(L, x.items) < x.items.length; })[0] || null;
+      for (var i = 0; i < D.wu.length; i += 10) {
+        var grp = D.wu.slice(i, i + 10), gt = 0; grp.forEach(function (u) { gt += u.items.length; });
+        var first = i * PR_UNIT + 1, last = first + gt - 1;
+        list += group("Words " + first.toLocaleString() + "–" + last.toLocaleString(), grp, grp.indexOf(curU) >= 0, i / 10);
+      }
+    } else {
+      var secs = [], bySec = {};
+      D.gu.forEach(function (u) { if (!(u.sec in bySec)) { bySec[u.sec] = []; secs.push(u.sec); } bySec[u.sec].push(u); });
+      curU = D.gu.filter(function (x) { return prDone(L, x.items) < x.items.length; })[0] || null;
+      list = secs.map(function (sname, n) { return group(sname, bySec[sname], bySec[sname].indexOf(curU) >= 0, n); }).join("");
+    }
     $("prHome").innerHTML =
-      '<div class="pr-langs"><button class="' + (L === "ko" ? "on" : "") + '" data-prlang="ko">🇰🇷 Korean practice</button><button class="' + (L === "ur" ? "on" : "") + '" data-prlang="ur">🇵🇰 Urdu practice · مشق</button></div>' +
-      '<div class="pr-stats">' + stat("📝", lname + " vocabulary", wDone, D.words.length, "wnext") + stat("📋", lname + " grammar", gDone, D.gram.length, "gnext") +
-      '<div class="card pr-stat"><div class="pr-sh">🔀 Mixed &amp; mistakes</div><p class="hint">Mixed practice pulls words and grammar you have started, weakest first.</p><button class="btn" data-pr="mixed">🔀 Mixed practice</button><button class="btn ghost" data-pr="miss"' + (nMiss ? '' : ' disabled') + '>❌ My mistakes (' + nMiss + ')</button></div></div>' +
-      '<div class="card"><h3 class="pr-h">📝 Vocabulary units <small>' + D.wu.length + ' units of ' + PR_UNIT + ', most useful first</small></h3>' + wGroups + '</div>' +
-      '<div class="card"><h3 class="pr-h">📋 Grammar units <small>grouped by topic</small></h3>' + gGroups + '</div>';
+      '<div class="pq-bar1"><div class="pq-langs"><button class="' + (L === "ko" ? "on" : "") + '" data-prlang="ko">🇰🇷 Korean</button><button class="' + (L === "ur" ? "on" : "") + '" data-prlang="ur">🇵🇰 Urdu<span class="pq-urx"> · مشق</span></button></div>' +
+      '<div class="pq-langs pq-vg"><button class="' + (prTab === "w" ? "on" : "") + '" data-prtab="w">Vocab</button><button class="' + (prTab === "g" ? "on" : "") + '" data-prtab="g">Grammar</button></div></div>' +
+      '<div class="pq-top"><div class="pq-sum pq-hero">' + bar("📚 Words", D.words, "#fff") + bar("🧩 Grammar", D.gram, "#fff") + '</div>' +
+      '<div class="pq-side">' +
+        '<button class="pq-a c3" data-pr="mixed"><span>⇄</span>Mixed</button>' +
+        '<button class="pq-a c4" data-pr="miss"' + (nMiss ? '' : ' disabled') + '><span>✕</span>Mistakes' + (nMiss ? ' <small>' + nMiss + '</small>' : '') + '</button>' +
+      '</div></div>' +
+      rateBar() + '<div class="pq-h">' + (prTab === "w" ? "🗂️ Word packs" : "🧩 Grammar packs") + '</div><div class="pq-list pq-grid">' + list + '</div>';
   }
+  $("prHome").addEventListener("toggle", function (e) { var d = e.target; if (d.dataset && d.dataset.pg) pgOpen[prLang() + prTab + d.dataset.pg] = d.open; }, true);
+  function vidPop(id, t, title) {
+    var url = "https://www.youtube.com/watch?v=" + id + "&t=" + Math.floor(t) + "s";
+    if (location.protocol === "file:") { window.open(url, "_blank", "noopener"); return; } // YouTube refuses embeds on file:// (Error 153)
+    var old = $("vpop"); if (old) old.remove();
+    var d = document.createElement("div"); d.id = "vpop";
+    d.innerHTML = '<div class="vpop-box"><div class="vpop-h"><b>' + esc(title || "Video") + ' · ' + koFmtTime(t) + '</b><button class="vpop-x" aria-label="Close">✕</button></div>' +
+      '<div class="vpop-v"><iframe src="https://www.youtube.com/embed/' + id + '?start=' + Math.max(0, Math.floor(t) - 2) + '&autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+      '<div class="vpop-f"><a href="' + url + '" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>';
+    d.addEventListener("click", function (e) { if (e.target === d || e.target.closest(".vpop-x")) d.remove(); });
+    document.body.appendChild(d);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-vpop]"); if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    vidPop(a.dataset.vpop, +a.dataset.vt || 0, a.title || (a.closest(".pr-vrow") && a.closest(".pr-vrow").firstElementChild ? a.closest(".pr-vrow").firstElementChild.textContent : ""));
+  }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("vpop")) { $("vpop").remove(); e.stopImmediatePropagation(); } }, true);
   function prRender() { if (PQ && PQ.lang !== prLang()) PQ = null; if (PQ) prDraw(); else { prDraw(); prRenderHome(); } }
 
   document.querySelectorAll(".tab").forEach(function (t) {
@@ -10977,7 +11370,12 @@ var READING_ARTICLES = [
     var a = t.dataset.pr;
     if (a === "home") { PQ = null; prRender(); window.scrollTo(0, 0); }
     else if (a === "unit") { prStart("unit", t.dataset.pru); window.scrollTo(0, 0); }
-    else if (a === "wnext" || a === "gnext" || a === "mixed" || a === "miss") { prStart(a); window.scrollTo(0, 0); }
+    else if (a === "wnext" || a === "gnext" || a === "mixed" || a === "miss" || a.indexOf("rate-") === 0) { prStart(a, t.dataset.pru); window.scrollTo(0, 0); }
+    else if (a === "wrate") { var rl = PQ ? PQ.lang : prLang(), ri = t.dataset.prid, rv = t.dataset.prr; if (PR.wr[rl][ri] === rv) delete PR.wr[rl][ri]; else PR.wr[rl][ri] = rv; prSave(); if (PQ) prDraw(); else prRenderHome(); }
+    else if (a === "lskip" || a === "loff") { if (a === "loff") { PR.opt.noListen = 1; prSave(); } var lq = PQ.q, lit = lq.it; lq.type = "rev"; lq.opts = prShuf([lit].concat(prDistract(PQ.lang, lit, 3, "q"))).map(function (x) { return { label: x.q, sub: "", ur: false, ok: x === lit }; }); prDraw(); }
+    else if (a === "ltog") { PR.opt.noListen = PR.opt.noListen ? 0 : 1; prSave(); if (PQ && PQ.q && PQ.q.type === "listen" && !PQ.q.res && PR.opt.noListen) { var lq2 = PQ.q, lit2 = lq2.it; lq2.type = "rev"; lq2.opts = prShuf([lit2].concat(prDistract(PQ.lang, lit2, 3, "q"))).map(function (x) { return { label: x.q, sub: "", ur: false, ok: x === lit2 }; }); } prDraw(); }
+    else if (a === "pgsel") { var gk = prLang() + prTab, was = pgOpen[gk] === t.dataset.pg; pgOpen[gk] = was ? null : t.dataset.pg; prRenderHome(); if (!was) { var pn = document.querySelector(".pgs.sel"); if (pn) pn.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }
+    else if (a === "uwords") { var uk = prLang() + t.dataset.pru; puOpen[uk] = !puOpen[uk]; prRenderHome(); }
     else if (a === "override") prOverride();
     else if (a === "clear") { PQ.q.built = []; prDraw(); }
     else if (a === "skip") prAnswer(false, null);
@@ -10996,10 +11394,130 @@ var READING_ARTICLES = [
     }
     if (!q.res && q.opts && !inInput && /^[1-4]$/.test(e.key)) { var n = +e.key - 1; if (q.opts[n]) prAnswer(q.opts[n].ok, n); }
   });
+
+  // ================= Home page, section pages, bottom bar (2026-12 redesign) =================
+  // [view, emoji, title, subtitle, colour class, only-language]
+  var HUB = [
+    ["Practice", [
+      ["prac", "✍️", "Practice", "Every word & grammar point", "c1", ""],
+      ["play", "🧠", "Review & Play", "Flashcards & 8 games", "c2", "ko"],
+      ["urplay", "🧠", "Review & Play", "Flashcards & games", "c2", "ur"],
+      ["lesson", "📖", "Lesson", "A guided lesson", "c5", ""]]],
+    ["Words & grammar", [
+      ["korean", "🇰🇷", "Korean 2000", "Core words from real videos", "c3", "ko"],
+      ["urw", "🇵🇰", "Urdu 2000", "The most-used words", "c3", "ur"],
+      ["grammar", "🧩", "Grammar Lab", "Step-by-step lessons", "c4", "ko"],
+      ["glist", "📋", "Grammar List", "Every pattern, searchable", "c2", "ko"],
+      ["urg", "📋", "Urdu Grammar", "Every pattern, searchable", "c4", "ur"],
+      ["phr", "📚", "Phrases & Word Building", "Sound words, idioms, hanja", "c6", "ko"],
+      ["urp", "💬", "Phrases & Idioms", "Sayings and proverbs", "c6", "ur"],
+      ["endings", "📝", "Endings", "Sentence endings", "c7", "ko"]]],
+    ["Watch & read", [
+      ["video", "🎬", "Video", "Real videos with transcripts", "c5", ""],
+      ["text", "📰", "Text", "Graded reading", "c4", "ko"],
+      ["comp", "🎯", "Comprehensible", "What you can understand now", "c1", "ko"]]],
+    ["Tools", [
+      ["analyser", "🔍", "Analyser", "Break a sentence down", "c8", "ko"],
+      ["translate", "🌐", "Translate", "Quick translation", "c4", "ko"],
+      ["breakdown", "🗺️", "Breakdown", "Word-by-word", "c7", "ko"],
+      ["gmap", "🧭", "Grammar Map", "What you know so far", "c2", "ko"],
+      ["resources", "🔗", "Resources", "Listening & reading links", "c8", "ko"],
+      ["urres", "🔗", "Resources", "Listening & reading links", "c8", "ur"]]]
+  ];
+  var HUB_T = { more: "All sections" };
+  HUB.forEach(function (g) { g[1].forEach(function (h) { HUB_T[h[0]] = h[2]; }); });
+  var HUB_COL = { c1: "#1fb98c", c2: "#7c6cff", c3: "#ffc23d", c4: "#4aa8ff", c5: "#ff7a59", c6: "#ff6fa3", c7: "#4cc26b", c8: "#7d8aa5" };
+  var curView = null, inAppNav = false;
+  function tabEl(v) { return document.querySelector('.tab[data-view="' + v + '"]'); }
+  function viewOk(v) { var t = tabEl(v); return !!t && (!t.dataset.only || t.dataset.only === appLang); }
+  function hideViews() { document.querySelectorAll('main > section[id^="view-"]').forEach(function (s) { s.style.display = "none"; }); }
+  function navFor(v) { if (!v) return "home"; if (v === "prac") return "prac"; if (v === "korean" || v === "urw") return "words"; if (/^(grammar|glist|urg|endings|gmap)$/.test(v)) return "grammar"; return "more"; }
+  function navMark(v) { var k = navFor(v); document.querySelectorAll("#bnav [data-nav]").forEach(function (b) { b.classList.toggle("on", b.dataset.nav === k); }); }
+  function setHash(h) { if (location.hash !== h) { history.pushState(null, "", h || location.pathname + location.search); inAppNav = true; } }
+  function hubTile(h) { return '<button class="hub-t ' + h[4] + '" type="button" data-go="' + h[0] + '"' + (h[5] ? ' data-hub-only="' + h[5] + '"' : '') + '><span class="e">' + h[1] + '</span><span>' + esc(h[2]) + '<small>' + esc(h[3]) + '</small></span></button>'; }
+  function renderHome() {
+    var L = prLang(), D = prData(L), u = D.wu.filter(function (x) { return prDone(L, x.items) < x.items.length; })[0] || D.wu[0];
+    var d = prDone(L, u.items), pct = Math.round(100 * d / u.items.length), all = prDone(L, D.words);
+    $("hubHero").style.setProperty("--pct", pct + "%");
+    $("hubHero").innerHTML = '<span class="hub-ring" style="--pct:' + pct + '%"><span>' + pct + '%</span></span><span><small>Continue practice · ' + (L === "ur" ? "🇵🇰 Urdu" : "🇰🇷 Korean") + '</small><h2>' + esc(u.t) + '</h2><p>' + d + ' of ' + u.items.length + ' mastered · ' + all.toLocaleString() + ' words overall</p><span class="hub-go">Continue ▶</span></span>';
+    if (!$("hubBody").innerHTML) $("hubBody").innerHTML = HUB.map(function (g) { return '<div class="hub-h">' + esc(g[0]) + '</div><div class="hub-grid">' + g[1].map(hubTile).join("") + '</div>'; }).join("");
+    $("hubTheme").textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
+  }
+  function showHome() {
+    curView = null; PQ = null;
+    document.body.classList.remove("in-page", "pr-focus");
+    document.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("active"); });
+    hideViews(); $("home").style.display = ""; renderHome(); navMark(null); window.scrollTo(0, 0);
+  }
+  function showMore() {
+    curView = "more"; document.body.classList.add("in-page"); document.body.classList.remove("pr-focus");
+    document.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("active"); });
+    hideViews(); $("home").style.display = "none"; $("pageTitle").textContent = HUB_T.more; $("pbInfo").style.display = "none"; $("pbFilter").style.display = "none"; document.body.classList.remove("show-intro", "show-filters");
+    var m = $("view-more"); m.style.display = "flex";
+    m.innerHTML = HUB.map(function (g) { return '<div class="hub-h">' + esc(g[0]) + '</div><div class="more-list">' + g[1].map(function (h) {
+      return '<button class="more-it" type="button" data-go="' + h[0] + '"' + (h[5] ? ' data-hub-only="' + h[5] + '"' : '') + '><span class="e" style="--c:' + HUB_COL[h[4]] + '33">' + h[1] + '</span><span><b>' + esc(h[2]) + '</b><small>' + esc(h[3]) + '</small></span><em>›</em></button>'; }).join("") + '</div>'; }).join("");
+    navMark("more"); window.scrollTo(0, 0);
+  }
+  function openView(v) {
+    if (v === "more") { setHash("#more"); return showMore(); }
+    if (!viewOk(v)) { var m = appLang === "ur" ? UR_TAB_FOR[v] : KO_TAB_FOR[v]; if (m && viewOk(m)) v = m; else { setHash(""); return showHome(); } }
+    tabEl(v).click();
+  }
+  // every tab click (from the home page, bottom bar, or links inside the app) becomes its own page
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      var v = t.dataset.view; curView = v;
+      document.body.classList.add("in-page");
+      $("home").style.display = "none"; $("view-more").style.display = "none";
+      $("pageTitle").textContent = HUB_T[v] || t.textContent.replace(/^\W+\s*/, "");
+      navMark(v); setHash("#" + v); window.scrollTo(0, 0); markIntro(v);
+      document.body.classList.remove("show-filters"); $("pbFilter").classList.remove("on"); markFilters();
+    });
+  });
+  // the first card of a page that only holds the title + intro is hidden completely; ⓘ shows it
+  function markIntro(v) {
+    document.body.classList.remove("show-intro"); $("pbInfo").classList.remove("on");
+    var sec = $("view-" + v), c = sec && sec.querySelector(":scope > .card:first-child");
+    var has = !!(c && c.querySelector(".lesson-title"));
+    $("pbInfo").style.display = has ? "" : "none";
+    if (has && !c.dataset.introChecked) { c.dataset.introChecked = "1"; if (![].some.call(c.children, function (ch) { return !ch.hidden && !ch.matches(".lesson-level,.lesson-title,.lesson-intro"); })) c.classList.add("intro-only"); }
+  }
+  // filter button: shown on pages whose filter bar has dropdowns; badge = filters changed from the default
+  function curBar() { var sec = curView && $("view-" + curView); return sec && sec.querySelector(".ko-toolbar, .en-toolbar, .ur-toolbar"); }
+  function markFilters() {
+    var bar = curBar(), sels = bar ? bar.querySelectorAll(":scope > select, :scope > label select") : [];
+    $("pbFilter").style.display = sels.length ? "" : "none";
+    var n = [].filter.call(sels, function (x) { return x.selectedIndex > 0 && !/Sort$/.test(x.id); }).length;
+    $("pbFcount").textContent = n ? String(n) : "";
+  }
+  document.addEventListener("change", function (e) { if (e.target.tagName === "SELECT" && curBar() && curBar().contains(e.target)) markFilters(); });
+  function route() {
+    var h = location.hash.slice(1);
+    if (!h || h === "home") { if (curView !== null || $("home").style.display === "none") showHome(); }
+    else if (h === "more") { if (curView !== "more") showMore(); }
+    else if (h !== curView || document.body.classList.contains("pr-focus")) { PQ = null; document.body.classList.remove("pr-focus"); openView(h); }
+  }
+  window.addEventListener("popstate", route);
+  document.addEventListener("click", function (e) {
+    var pt = e.target.closest && e.target.closest("[data-prtab]"); if (pt) { prTab = pt.dataset.prtab; prRenderHome(); return; }
+    if (e.target.closest && e.target.closest("#pbFilter")) { var fo = document.body.classList.toggle("show-filters"); $("pbFilter").classList.toggle("on", fo); if (fo) window.scrollTo(0, 0); return; }
+    if (e.target.closest && e.target.closest("#pbInfo")) { var on = document.body.classList.toggle("show-intro"); $("pbInfo").classList.toggle("on", on); if (on) window.scrollTo(0, 0); return; }
+    var g = e.target.closest && e.target.closest("[data-go],[data-nav],[data-proxy],#pbBack,#hubHero"); if (!g) return;
+    if (g.id === "pbBack") { if (inAppNav) history.back(); else { history.replaceState(null, "", location.pathname + location.search); showHome(); } return; }
+    if (g.id === "hubHero") { openView("prac"); setTimeout(function () { prStart("wnext"); window.scrollTo(0, 0); }, 0); return; }
+    if (g.dataset.proxy) { var p = $(g.dataset.proxy); if (p) p.click(); if (g.id === "hubTheme") renderHome(); return; }
+    var v = g.dataset.go || g.dataset.nav;
+    if (v === "home") { if (curView !== null) { setHash(""); showHome(); } return; }
+    if (v === "words") v = appLang === "ur" ? "urw" : "korean";
+    if (v === "grammar") v = appLang === "ur" ? "urg" : "grammar";
+    if (v === "prac" && curView === "prac") { PQ = null; prRender(); window.scrollTo(0, 0); return; }
+    openView(v);
+  });
+  // switching language on the home page stays on the home page
+  document.querySelectorAll("[data-applang-btn]").forEach(function (b) { b.addEventListener("click", function () { if (curView === null) renderHome(); else if (curView === "more") showMore(); }); });
+  // start: open the page in the address (#prac, #korean …) or the home page
+  if (location.hash.length > 1) route(); else showHome();
 })();
-</script>
-<script>
-(function () { var t = document.querySelector('.tab[data-view="prac"]'); if (t) { t.click(); window.scrollTo(0, 0); } })();
 </script>
 </body>
 </html>
